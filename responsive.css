@@ -1,0 +1,193 @@
+/* responsive.css — règles mobiles-first et utilitaires */
+
+/* Box sizing + base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+  line-height: 1.4;
+}
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Images, videos and embeds */
+img,
+picture,
+video,
+iframe,
+embed,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container utility (fluid with max-width) */
+.container {
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* Responsive typography (mobile-first) */
+h1 {
+  font-size: 1.6rem;
+  margin: 0.4rem 0;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0;
+}
+h3 {
+  font-size: 1.1rem;
+}
+p {
+  font-size: 1rem;
+}
+@media (min-width: 576px) {
+  h1 {
+    font-size: 2rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+@media (min-width: 992px) {
+  h1 {
+    font-size: 2.6rem;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Navigation responsive helpers */
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-links li {
+  margin: 0;
+}
+
+/* Layout helpers: simple grid */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+}
+.col {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  flex: 1 1 100%;
+}
+@media (min-width: 576px) {
+  .col-sm-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+@media (min-width: 768px) {
+  .col-md-4 {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+  }
+}
+
+/* Utility visibility */
+.hide-mobile {
+  display: none !important;
+}
+.show-mobile {
+  display: block !important;
+}
+@media (min-width: 768px) {
+  .hide-mobile {
+    display: block !important;
+  }
+  .show-mobile {
+    display: none !important;
+  }
+}
+
+/* Buttons and form elements scaling */
+button,
+.btn {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+/* Spacing helpers */
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+/* Make tables scrollable on small screens */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Small tweaks for header/logo */
+.logo-area .main-logo {
+  max-width: 160px;
+}
+@media (min-width: 576px) {
+  .logo-area .main-logo {
+    max-width: 220px;
+  }
+}
+
+/* Restore any long fixed widths to be fluid */
+[class*="-fixed"] {
+  max-width: 100%;
+}
+
+/* End of responsive utilities */
